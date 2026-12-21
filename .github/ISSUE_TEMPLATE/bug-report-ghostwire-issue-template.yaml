@@ -10,11 +10,11 @@ body:
     id: component
     attributes:
       label: Component
-      description: Which part of GhostWire does this affect?
+      description: Which part of Ghostwire does this affect?
       options:
         - label: Coordination server
-        - label: Clientside Agent (WireGuard / NAT / CLI)
-        - label: Desktop client (Frontend)
+        - label: Linux agent (WireGuard / NAT / CLI)
+        - label: Web dashboard (React)
         - label: Docs / infra
         - label: Other
     validations:
@@ -45,7 +45,7 @@ body:
     id: os
     attributes:
       label: OS / Distro
-      placeholder: e.g., Ubuntu 24.04, Windows 11, macOS Sequoia
+      placeholder: e.g., Ubuntu 24.04
     validations:
       required: true
   - type: input

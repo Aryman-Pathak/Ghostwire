@@ -52,17 +52,17 @@ CREATE TABLE IF NOT EXISTS policies (
     policyId TEXT PRIMARY KEY,
     policyName TEXT NOT NULL,
     policyDesc TEXT,
-    
+
     -- Sender: Request going from whom?
     senderType TEXT NOT NULL,
     senderId TEXT NOT NULL,
-    
+
     -- Receiver: Request going to whom?
     receiverType TEXT NOT NULL,
     receiverId TEXT NOT NULL,
-    
+
     active INTEGER NOT NULL DEFAULT 0, -- Policies are inactive by default
-    
+
     createdTimestamp timestamp NOT NULL,
     createdBy TEXT NOT NULL,
     priority INTEGER NOT NULL DEFAULT 100,

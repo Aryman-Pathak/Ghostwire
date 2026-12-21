@@ -8,18 +8,6 @@ import (
 
 func migrateDatabase(db *sql.DB) error {
 	ctx := context.Background()
-	// GORM's many-to-many join tables use snake_case columns. Older schema.sql
-	// snapshots used camelCase, so rename those columns in place when upgrading.
-	for _, column := range []struct{ table, old, current string }{
-		{"group_users", "groupId", "group_id"},
-		{"group_users", "userId", "user_id"},
-		{"group_devices", "groupId", "group_id"},
-		{"group_devices", "deviceId", "device_id"},
-	} {
-		if err := renameColumnIfPresent(db, column.table, column.old, column.current); err != nil {
-			return err
-		}
-	}
 	if _, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, appliedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP)`); err != nil {
 		return err
 	}
@@ -102,6 +90,22 @@ func migrateDatabase(db *sql.DB) error {
 	}
 	if _, err := db.ExecContext(ctx, `INSERT OR IGNORE INTO schema_migrations(version) VALUES (5)`); err != nil {
 		return err
+	}
+	return nil
+}
+
+// migrateLegacyGroupJoinColumns runs before GORM AutoMigrate so GORM does not
+// add parallel snake_case columns beside legacy camelCase membership data.
+func migrateLegacyGroupJoinColumns(db *sql.DB) error {
+	for _, column := range []struct{ table, old, current string }{
+		{"group_users", "groupId", "group_id"},
+		{"group_users", "userId", "user_id"},
+		{"group_devices", "groupId", "group_id"},
+		{"group_devices", "deviceId", "device_id"},
+	} {
+		if err := renameColumnIfPresent(db, column.table, column.old, column.current); err != nil {
+			return err
+		}
 	}
 	return nil
 }

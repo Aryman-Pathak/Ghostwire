@@ -114,11 +114,11 @@ Do not point real devices at a Vercel frontend URL unless its `/api` and `/enrol
 - Add frontend/API configuration for deployment origins instead of relying on relative routes and local development proxy behavior.
 - Document which policy fields are effective at the packet filter, how priority relates to deny precedence, and what happens when endpoint or relay data is stale.
 - Add compatibility checks for nftables/conntrack versions and test policy updates, revocation, startup cleanup, and shutdown on supported Linux releases.
-- Reconcile older maintainer notes with current code. In particular, some sections still describe an earlier one-peer limitation or say protocol/port policy enforcement is unsupported, while the current implementation has per-peer proxies and nftables flow rules.
+- Keep architecture and implementation notes synchronized with behavior changes, especially around peer multiplicity, policy enforcement, and relay path validation.
 
 ### P2 — Broaden deployment and product readiness
 
-- Add CI to run each Go module, frontend build, static analysis, dependency/security scanning, and Compose validation on changes.
+- Extend CI with static analysis, dependency/security scanning, and Compose validation on changes; current CI covers Go formatting/tests/build and frontend build.
 - Define versioned API compatibility and database migration/rollback policies.
 - Add IPv6 support only with end-to-end address validation, endpoint storage, peer filtering, relay behavior, and tests; current endpoint handling is primarily IPv4.
 - Define capacity targets and load tests for peer refresh, policy evaluation, SQLite contention, relay sessions, rate limits, and reconnect storms.
@@ -131,5 +131,7 @@ For the next milestone, first validate two agents and a relay on Linux. Then dep
 ## Related documentation
 
 - [README.md](README.md) — user setup, real-device registration, relay deployment, and test commands.
-- [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md) — maintainer notes on flows and components; some older sections need reconciliation with current code.
+- [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md) — maintainer notes on flows and components.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — control plane, data plane, trust boundaries, and state model.
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) — local development and real Linux agent setup.
 - [client-backend/scripts/NETNS_E2E.md](client-backend/scripts/NETNS_E2E.md) — local Linux two-node test guide and its limits.

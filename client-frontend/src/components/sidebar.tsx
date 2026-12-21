@@ -26,8 +26,8 @@ export const Sidebar: React.FC<{ onSignOut: () => void; role?: string }> = ({ on
           <Link
             to="/"
             className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${
-              location.pathname === '/' 
-                ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium' 
+              location.pathname === '/'
+                ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium'
                 : 'rounded-md text-[#DDDDDD] hover:bg-[#141416] hover:text-white text-sm font-medium'
             }`}
           >
@@ -38,8 +38,8 @@ export const Sidebar: React.FC<{ onSignOut: () => void; role?: string }> = ({ on
           <Link
             to="/properties"
             className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${
-              location.pathname === '/properties' 
-                ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium' 
+              location.pathname === '/properties'
+                ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium'
                 : 'rounded-md text-[#DDDDDD] hover:bg-[#141416] hover:text-white text-sm font-medium'
             }`}
           >
@@ -50,8 +50,8 @@ export const Sidebar: React.FC<{ onSignOut: () => void; role?: string }> = ({ on
           <Link
             to="/traffic"
             className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${
-              location.pathname === '/traffic' 
-                ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium' 
+              location.pathname === '/traffic'
+                ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium'
                 : 'rounded-md text-[#DDDDDD] hover:bg-[#141416] hover:text-white text-sm font-medium'
             }`}
           >
@@ -67,20 +67,20 @@ export const Sidebar: React.FC<{ onSignOut: () => void; role?: string }> = ({ on
         <Link
           to="/profile"
           className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${
-            location.pathname === '/profile' 
-              ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium' 
+            location.pathname === '/profile'
+              ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium'
               : 'rounded-md text-[#DDDDDD] hover:bg-[#141416] hover:text-white text-sm font-medium'
           }`}
         >
           <User size={20} className={location.pathname === '/profile' ? 'text-[#F7C56E]' : 'text-[#DDDDDD]'} />
           <span>Profile</span>
         </Link>
-        
+
         <Link
           to="/settings"
           className={`flex items-center gap-3 px-3 py-2.5 transition-colors ${
-            location.pathname === '/settings' 
-              ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium' 
+            location.pathname === '/settings'
+              ? 'rounded-r-md bg-[#141415] text-[#F7C56E] border-l-2 border-[#FF9800] text-sm font-medium'
               : 'rounded-md text-[#DDDDDD] hover:bg-[#141416] hover:text-white text-sm font-medium'
           }`}
         >

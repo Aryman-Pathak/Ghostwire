@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"log"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -15,6 +16,32 @@ func TestMain(m *testing.M) {
 	err := InitializeDatabase("file::memory:?_foreign_keys=on")
 	log.Println(err)
 	os.Exit(m.Run())
+}
+
+func TestLegacyGroupMembershipColumnsAreRenamedWithoutLosingRows(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "legacy.sqlite")
+	legacy, err := sql.Open("sqlite", path)
+	require.NoError(t, err)
+	_, err = legacy.Exec(`CREATE TABLE users (userId TEXT PRIMARY KEY, userName TEXT NOT NULL, userType TEXT NOT NULL, oAuthProvider TEXT NOT NULL, oAuthId TEXT NOT NULL, isRevoked INTEGER NOT NULL DEFAULT 0);
+	CREATE TABLE groups (groupId TEXT PRIMARY KEY, groupName TEXT NOT NULL, groupDesc TEXT NOT NULL);
+	CREATE TABLE group_users (groupId TEXT NOT NULL, userId TEXT NOT NULL, PRIMARY KEY(groupId,userId));
+	INSERT INTO users(userId,userName,userType,oAuthProvider,oAuthId) VALUES ('legacy-user','legacy','USER','google','legacy-subject');
+	INSERT INTO groups(groupId,groupName,groupDesc) VALUES ('legacy-group','legacy','legacy');
+	INSERT INTO group_users(groupId,userId) VALUES ('legacy-group','legacy-user');`)
+	require.NoError(t, err)
+	require.NoError(t, legacy.Close())
+
+	require.NoError(t, InitializeDatabase(path))
+	var groupID, userID string
+	require.NoError(t, RawDB.QueryRow(`SELECT group_id,user_id FROM group_users`).Scan(&groupID, &userID))
+	require.Equal(t, "legacy-group", groupID)
+	require.Equal(t, "legacy-user", userID)
+	user, err := GetUser(userID)
+	require.NoError(t, err)
+	groups, err := user.GetGroups()
+	require.NoError(t, err)
+	require.Len(t, groups, 1)
+	require.Equal(t, groupID, groups[0].GroupId)
 }
 
 func TestRoleMigrationDefaultsExistingAccountsToUserAndBootstrapIsOneTime(t *testing.T) {

@@ -53,6 +53,10 @@ func InitializeDatabase(filename string) (err error) {
 		_ = RawDB.Close()
 		return err
 	}
+	if err = migrateLegacyGroupJoinColumns(RawDB); err != nil {
+		_ = RawDB.Close()
+		return err
+	}
 	if err = db.AutoMigrate(&User{}, &Device{}, &Policy{}, &Group{}); err != nil {
 		_ = RawDB.Close()
 		return err
